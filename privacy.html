@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Tully</title>
+    <meta
+        name="description"
+        content="Privacy information for Tully, the planning app that helps students manage assignments, scheduling, and progress without completing academic work for them."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f8fc;
+            --card: rgba(255, 255, 255, 0.96);
+            --text: #2f3f5c;
+            --muted: #66768e;
+            --accent: #ff9f1c;
+            --accent-deep: #d97706;
+            --line: #dce5f1;
+            --shadow: 0 24px 60px rgba(47, 63, 92, 0.12);
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 159, 28, 0.16) 0, transparent 24%),
+                radial-gradient(circle at top right, rgba(253, 176, 58, 0.12) 0, transparent 28%),
+                linear-gradient(180deg, #fffdf9 0%, #f7f8fc 40%, #eef3f9 100%);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page-shell {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-mark {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #ffb54a, #ff8d1b);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 16px 36px rgba(255, 159, 28, 0.32);
+        }
+
+        .brand-copy strong {
+            display: block;
+            font-size: 1.06rem;
+        }
+
+        .brand-copy span {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.84);
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 30px rgba(47, 63, 92, 0.08);
+        }
+
+        .card {
+            margin-top: 30px;
+            padding: 34px;
+            background: var(--card);
+            border: 1px solid rgba(220, 229, 241, 0.92);
+            border-radius: calc(var(--radius) + 4px);
+            box-shadow: var(--shadow);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 159, 28, 0.12);
+            color: var(--accent-deep);
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 18px 0 10px;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        h2 {
+            margin: 32px 0 10px;
+            font-size: 1.28rem;
+            letter-spacing: -0.02em;
+        }
+
+        p,
+        li {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        p {
+            margin: 0 0 14px;
+        }
+
+        ul {
+            margin: 0 0 6px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .last-updated {
+            margin-bottom: 18px;
+            color: #7b8ca4;
+            font-style: italic;
+        }
+
+        .summary-box {
+            margin: 22px 0 8px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 159, 28, 0.18);
+            background: linear-gradient(180deg, #fff8ef 0%, #ffffff 100%);
+        }
+
+        .summary-box strong {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .summary-box p {
+            margin: 0;
+        }
+
+        .contact-box {
+            margin-top: 28px;
+            padding: 20px 22px;
+            border-radius: 18px;
+            background: #f5f8fc;
+            border: 1px solid var(--line);
+        }
+
+        .contact-box a {
+            color: var(--accent-deep);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 720px) {
+            .page-shell {
+                padding: 20px 16px 60px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .card {
+                padding: 24px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">TU</div>
+                <div class="brand-copy">
+                    <strong>Tully Privacy</strong>
+                    <span>Student planning support with privacy-first principles</span>
+                </div>
+            </div>
+
+            <a class="nav-link" href="index.html">&larr; Back to support</a>
+        </header>
+
+        <main class="card">
+            <div class="eyebrow">Privacy Policy</div>
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Last updated: March 28, 2026</p>
+
+            <p>
+                Tully is a planning tool that helps students break down assignments, manage their time, and stay on track without completing academic work for them. This privacy page reflects the product positioning and privacy commitments presented on the Tully landing page.
+            </p>
+
+            <div class="summary-box">
+                <strong>Privacy summary</strong>
+                <p>
+                    Tully is described as privacy first. The landing page states that student data is encrypted and protected, and that student data is not sold or shared.
+                </p>
+            </div>
+
+            <h2>Information We May Collect</h2>
+            <p>
+                Depending on how Tully is used by a student, family, or school, the information connected to the service may include:
+            </p>
+            <ul>
+                <li><strong>Account information</strong> such as name, email address, school-related access details, or role information.</li>
+                <li><strong>Planning information</strong> such as assignments, deadlines, courses, priorities, study availability, reminders, and progress data entered into Tully.</li>
+                <li><strong>Usage and support information</strong> such as messages sent to support, screenshots, feedback, or beta participation details.</li>
+                <li><strong>Technical information</strong> such as device type, app version, browser details, diagnostics, and security-related logs needed to operate and protect the service.</li>
+            </ul>
+
+            <h2>How We Use Information</h2>
+            <p>
+                Tully may use information tied to the service to:
+            </p>
+            <ul>
+                <li>Provide planning features such as task breakdown, scheduling, reminders, and progress tracking.</li>
+                <li>Help students stay organized and adjust plans when deadlines or availability change.</li>
+                <li>Support school or institution onboarding, including role-based access and privacy-safe planning support.</li>
+                <li>Maintain security, detect misuse, troubleshoot issues, and respond to support requests.</li>
+                <li>Improve the product for students, educators, and early-access participants.</li>
+            </ul>
+
+            <h2>AI and Educational Integrity</h2>
+            <p>
+                The Tully landing page states that AI supports planning and never completes academic work. Tully's role is to help students organize and pace their work, not replace student effort or authorship.
+            </p>
+
+            <h2>Schools and Institutions</h2>
+            <p>
+                Tully is also presented as a solution for schools and institutions. In those settings, schools may use privacy-safe planning insights, branded experiences, and role-based access for teachers, counselors, or support staff.
+            </p>
+
+            <h2>When Information Is Shared</h2>
+            <p>
+                Tully's public positioning says there is no selling or sharing of student data. Information may still be disclosed in limited cases where it is necessary to operate the service, support a school deployment, comply with legal obligations, or protect the safety, rights, and security of users and the platform.
+            </p>
+
+            <h2>Security</h2>
+            <p>
+                The landing page states that student data is encrypted and protected. Tully may also use administrative, technical, and organizational safeguards to help secure accounts, planning data, and service operations.
+            </p>
+
+            <h2>Data Retention</h2>
+            <p>
+                Information may be retained for as long as it is reasonably needed to provide the service, support users and schools, maintain security, fulfill legal obligations, and document product or support activity.
+            </p>
+
+            <h2>Your Choices</h2>
+            <p>
+                If you need help with account access, school-related data questions, support records, or privacy concerns, contact Tully directly. If your use of Tully is managed by a school or institution, you may also need to work through your school administrator.
+            </p>
+
+            <h2>Changes to This Policy</h2>
+            <p>
+                This page may be updated as Tully evolves. When changes are made, the date at the top of this page will be updated to reflect the current version.
+            </p>
+
+            <h2>Contact</h2>
+            <p>
+                For privacy questions, support requests, or school inquiries related to data handling, contact:
+            </p>
+
+            <div class="contact-box">
+                <a href="mailto:info@tullyapp.tech">info@tullyapp.tech</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

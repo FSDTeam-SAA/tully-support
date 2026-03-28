@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tully Support & Privacy</title>
+    <meta
+        name="description"
+        content="Support and privacy information for Tully, the student planning app that helps learners break down assignments, manage time, and stay on track."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f8fc;
+            --bg-alt: #fff8ef;
+            --card: rgba(255, 255, 255, 0.94);
+            --text: #2f3f5c;
+            --muted: #66768e;
+            --accent: #ff9f1c;
+            --accent-deep: #d97706;
+            --accent-soft: rgba(255, 159, 28, 0.12);
+            --line: #e7d7bf;
+            --line-soft: #dce5f1;
+            --shadow: 0 24px 60px rgba(47, 63, 92, 0.12);
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 159, 28, 0.18) 0, transparent 24%),
+                radial-gradient(circle at top right, rgba(253, 176, 58, 0.16) 0, transparent 28%),
+                linear-gradient(180deg, #fffdf9 0%, #f7f8fc 45%, #eef3f9 100%);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 20px 80px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-mark {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #ffb54a, #ff8d1b);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 16px 36px rgba(255, 159, 28, 0.32);
+        }
+
+        .brand-copy strong {
+            display: block;
+            font-size: 1.06rem;
+            letter-spacing: 0.01em;
+        }
+
+        .brand-copy span {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .chip,
+        .mini-link {
+            border-radius: 999px;
+            padding: 10px 15px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-decoration: none;
+        }
+
+        .chip {
+            background: rgba(255, 159, 28, 0.12);
+            color: var(--accent-deep);
+            border: 1px solid rgba(217, 119, 6, 0.16);
+        }
+
+        .mini-link {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid #dde5f0;
+            color: var(--text);
+        }
+
+        .hero {
+            margin-top: 34px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .panel {
+            position: relative;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid rgba(220, 229, 241, 0.9);
+            border-radius: calc(var(--radius) + 4px);
+            box-shadow: var(--shadow);
+        }
+
+        .panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 100% 0%, rgba(255, 159, 28, 0.14) 0, transparent 30%);
+        }
+
+        .hero-copy {
+            padding: 34px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-deep);
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 18px 0 14px;
+            font-size: clamp(2.1rem, 4vw, 3.85rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+        }
+
+        .lede {
+            margin: 0;
+            max-width: 640px;
+            color: var(--muted);
+            font-size: 1.02rem;
+            line-height: 1.8;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 18px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.96rem;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            color: #fff;
+            background: linear-gradient(135deg, #ffb347, #f48b12);
+            box-shadow: 0 16px 32px rgba(255, 159, 28, 0.28);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.84);
+            color: var(--text);
+            border: 1px solid #d9e3ef;
+        }
+
+        .support-highlights {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .pill {
+            padding: 13px 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 159, 28, 0.18);
+            background: linear-gradient(180deg, #fff8ef 0%, #ffffff 100%);
+            color: #5e4d37;
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        .hero-aside {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: #fff2db;
+            border: 1px solid rgba(255, 159, 28, 0.22);
+            color: #8b5b1e;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .hero-aside h2,
+        .section-title {
+            margin: 0;
+            font-size: 1.45rem;
+            letter-spacing: -0.02em;
+        }
+
+        .step-list,
+        .faq-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .step-list li {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr);
+            gap: 12px;
+            align-items: start;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .step-list li:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ffb347, #ff951d);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .step-copy strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .step-copy p,
+        .topic-card p,
+        .contact-card p,
+        details p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .trust-band {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(217, 119, 6, 0.16);
+            background: linear-gradient(90deg, rgba(255, 248, 239, 0.9), rgba(255, 255, 255, 0.9));
+            box-shadow: 0 16px 36px rgba(47, 63, 92, 0.08);
+        }
+
+        .trust-item {
+            padding: 18px 20px;
+            text-align: center;
+            font-weight: 600;
+            color: #405168;
+        }
+
+        .trust-item + .trust-item {
+            border-left: 1px solid rgba(217, 119, 6, 0.16);
+        }
+
+        .section {
+            margin-top: 44px;
+        }
+
+        .section-heading {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            max-width: 740px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .topic-grid,
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .topic-card,
+        .contact-card {
+            position: relative;
+            overflow: hidden;
+            padding: 24px;
+            border-radius: var(--radius);
+            border: 1px solid #dbe4ef;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 18px 44px rgba(47, 63, 92, 0.08);
+        }
+
+        .topic-card::before,
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            inset: auto -60px -60px auto;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 159, 28, 0.1), transparent 68%);
+            pointer-events: none;
+        }
+
+        .topic-card h3,
+        .contact-card h3 {
+            margin: 10px 0 8px;
+            font-size: 1.18rem;
+        }
+
+        .label {
+            display: inline-flex;
+            padding: 7px 11px;
+            border-radius: 12px;
+            background: #f3f6fb;
+            color: #54657d;
+            font-weight: 700;
+            font-size: 0.82rem;
+        }
+
+        .inline-link {
+            display: inline-flex;
+            margin-top: 14px;
+            color: var(--accent-deep);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .faq-shell {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid #dbe4ef;
+            box-shadow: 0 18px 44px rgba(47, 63, 92, 0.08);
+        }
+
+        details {
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #ebf0f6;
+        }
+
+        details:last-of-type {
+            border-bottom: none;
+        }
+
+        details[open] {
+            background: #fff9f1;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details p {
+            margin-top: 10px;
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .footer-note a {
+            color: var(--accent-deep);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media (max-width: 960px) {
+            .hero,
+            .topic-grid,
+            .contact-grid,
+            .support-highlights,
+            .trust-band {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-item + .trust-item {
+                border-left: none;
+                border-top: 1px solid rgba(217, 119, 6, 0.16);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .page-shell {
+                padding: 20px 16px 60px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-copy,
+            .hero-aside,
+            .topic-card,
+            .contact-card {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 2.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">TU</div>
+                <div class="brand-copy">
+                    <strong>Tully Support</strong>
+                    <span>Plan smarter. Stress less.</span>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="chip">info@tullyapp.tech</div>
+                <a class="mini-link" href="privacy.html">Privacy policy</a>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="panel hero-copy">
+                <div class="eyebrow">Student planning support</div>
+                <h1>Plan smarter. Stress less.</h1>
+                <p class="lede">
+                    Tully helps students break down assignments, manage their time, and stay on track without doing the work for them. This page covers help topics for students, families, and schools using Tully.
+                </p>
+
+                <div class="cta-row">
+                    <a class="btn btn-primary" href="mailto:info@tullyapp.tech?subject=Tully%20Support%20Request">Email support</a>
+                    <a class="btn btn-secondary" href="privacy.html">Review privacy details</a>
+                </div>
+
+                <div class="support-highlights">
+                    <div class="pill">Built with educators in mind</div>
+                    <div class="pill">Designed for students</div>
+                    <div class="pill">Privacy first</div>
+                </div>
+            </div>
+
+            <aside class="panel hero-aside">
+                <div class="badge">How Tully Works</div>
+                <h2>A better way to plan your school week</h2>
+
+                <ol class="step-list">
+                    <li>
+                        <div class="step-number">1</div>
+                        <div class="step-copy">
+                            <strong>Add your assignments</strong>
+                            <p>Enter deadlines, courses, and priorities so everything is organized in one place.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-number">2</div>
+                        <div class="step-copy">
+                            <strong>Tully plans the work</strong>
+                            <p>Tully breaks large assignments into smaller steps and builds a realistic schedule.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-number">3</div>
+                        <div class="step-copy">
+                            <strong>Stay on track</strong>
+                            <p>Reminders, progress tracking, and schedule adjustments help students start earlier and avoid last-minute panic.</p>
+                        </div>
+                    </li>
+                </ol>
+            </aside>
+        </section>
+
+        <section class="trust-band" aria-label="Tully principles">
+            <div class="trust-item">AI supports planning, never completes academic work</div>
+            <div class="trust-item">Student data is encrypted and protected</div>
+            <div class="trust-item">No selling or sharing of student data</div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2 class="section-title">Popular Support Topics</h2>
+                <p>
+                    The support questions below follow the same areas highlighted on the landing page: planning, scheduling, motivation, school adoption, and privacy-safe student support.
+                </p>
+            </div>
+
+            <div class="topic-grid">
+                <article class="topic-card">
+                    <div class="label">Students</div>
+                    <h3>Getting started with Tully</h3>
+                    <p>Help with setting up assignments, understanding the planning flow, and using Tully to build better study habits from the start.</p>
+                    <a class="inline-link" href="mailto:info@tullyapp.tech?subject=Tully%20Getting%20Started">Ask about setup</a>
+                </article>
+
+                <article class="topic-card">
+                    <div class="label">Planning</div>
+                    <h3>Task breakdown and scheduling</h3>
+                    <p>Questions about daily steps, realistic weekly plans, and how Tully adjusts work when availability or deadlines change.</p>
+                    <a class="inline-link" href="mailto:info@tullyapp.tech?subject=Tully%20Planning%20Help">Get planning help</a>
+                </article>
+
+                <article class="topic-card">
+                    <div class="label">Progress</div>
+                    <h3>Reminders, pacing, and progress</h3>
+                    <p>Support for reminder behavior, progress tracking, and staying consistent without slipping into deadline-driven stress.</p>
+                    <a class="inline-link" href="mailto:info@tullyapp.tech?subject=Tully%20Progress%20Support">Contact support</a>
+                </article>
+
+                <article class="topic-card">
+                    <div class="label">Schools</div>
+                    <h3>Schools and institution onboarding</h3>
+                    <p>Information for schools exploring branded rollout, role-based access, privacy-safe planning insights, and student onboarding.</p>
+                    <a class="inline-link" href="mailto:info@tullyapp.tech?subject=Tully%20Schools%20Inquiry">Talk to Tully</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2 class="section-title">Quick Answers</h2>
+                <p>
+                    These answers are based on the current Tully positioning and product promises from the landing page.
+                </p>
+            </div>
+
+            <div class="faq-shell">
+                <details>
+                    <summary>How does Tully help without doing the work for students?</summary>
+                    <p>Tully is built to support planning, not complete academic work. It helps students break assignments into steps, organize time, and follow a realistic plan while keeping the actual learning and output with the student.</p>
+                </details>
+                <details>
+                    <summary>Who is Tully designed for?</summary>
+                    <p>Tully is built for high-school students, university and college students, and schools or institutions that want to give students a practical planning framework.</p>
+                </details>
+                <details>
+                    <summary>What kinds of features does Tully focus on?</summary>
+                    <p>The landing page highlights smart task breakdown, realistic scheduling, adaptive reminders, progress tracking, and synced planning experiences across devices.</p>
+                </details>
+                <details>
+                    <summary>Can Tully adapt when a student's schedule changes?</summary>
+                    <p>Yes. Tully is presented as a planning tool that can adjust work when real life changes, helping students rebuild a manageable schedule instead of falling behind.</p>
+                </details>
+                <details>
+                    <summary>How does Tully approach privacy and student data?</summary>
+                    <p>Tully is described as privacy first, with student data encrypted and protected, and with no selling or sharing of student data. More detail is available on the privacy page.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2 class="section-title">Contact</h2>
+                <p>
+                    Use the contact options below for product support, school inquiries, and privacy questions.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <article class="contact-card">
+                    <div class="label">Support</div>
+                    <h3>General product help</h3>
+                    <p>Reach out for help with setup, planning workflows, reminders, progress tracking, or general Tully questions.</p>
+                    <a class="inline-link" href="mailto:info@tullyapp.tech">info@tullyapp.tech</a>
+                </article>
+
+                <article class="contact-card">
+                    <div class="label">Schools</div>
+                    <h3>Institution and rollout questions</h3>
+                    <p>Contact Tully if your school wants to discuss onboarding, branded deployment, counselor access, or privacy-safe student planning support.</p>
+                    <a class="inline-link" href="mailto:info@tullyapp.tech?subject=Tully%20Schools%20Inquiry">Email the schools team</a>
+                </article>
+
+                <article class="contact-card">
+                    <div class="label">Privacy</div>
+                    <h3>Privacy and data handling</h3>
+                    <p>If you have questions about data protection, information sharing, or support records, contact Tully directly or review the privacy page.</p>
+                    <a class="inline-link" href="privacy.html">Open privacy policy</a>
+                </article>
+
+                <article class="contact-card">
+                    <div class="label">Early access</div>
+                    <h3>Beta and early planning support</h3>
+                    <p>Tully is onboarding early students and schools. Contact the team if you want to ask about availability, previews, or early access support.</p>
+                    <a class="inline-link" href="mailto:info@tullyapp.tech?subject=Tully%20Early%20Access">Request early access help</a>
+                </article>
+            </div>
+        </section>
+
+        <p class="footer-note">
+            Tully support and privacy questions can be sent to <a href="mailto:info@tullyapp.tech">info@tullyapp.tech</a>.
+        </p>
+    </div>
+</body>
+</html>
